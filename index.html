@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ANTI FOOTBALL | Ultimate Team Online</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-glow"></div>
+
+    <!-- LANDING SCREEN -->
+    <section id="landing-screen" class="screen">
+        <div class="hero-content">
+            <h1>ANTI <span class="highlight">FOOTBALL</span></h1>
+            <p style="color: var(--text-muted); margin-bottom: 2rem; font-size: 1.2rem;">Next-Gen Ultimate Team Experience</p>
+            <button class="btn-primary" onclick="showRegistration()">Start Journey</button>
+        </div>
+    </section>
+
+    <!-- AUTH MODAL -->
+    <div id="auth-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h2 style="font-size: 2rem; margin-bottom: 1rem;">Join the Club</h2>
+            <p style="color: var(--text-muted);">Register now and claim your <span class="highlight">999,999 Coins</span> bonus!</p>
+            
+            <div class="input-group">
+                <label>Manager Name</label>
+                <input type="text" id="manager-name" placeholder="Enter your name...">
+            </div>
+
+            <button class="btn-primary" style="width: 100%;" onclick="handleRegistration()">Claim Bonus & Play</button>
+        </div>
+    </div>
+
+    <!-- GAME DASHBOARD -->
+    <section id="game-dashboard" class="screen active" style="padding: 0; background: #0f172a; flex-direction: row; align-items: stretch; width: 100%; height: 100%;">
+        
+        <!-- Sidebar -->
+        <aside class="sidebar" style="width: 250px; background: #0b1121; display: flex; flex-direction: column; padding: 1.5rem; border-right: 1px solid rgba(255,255,255,0.05); z-index: 10;">
+            <div class="sidebar-logo" style="margin-bottom: 3rem;">
+                <span style="font-size: 1.8rem; font-weight: 900; color: white; letter-spacing: -1px;">ANTI<span style="color: var(--primary);">FUT</span></span>
+            </div>
+            <nav class="sidebar-nav" style="display: flex; flex-direction: column; gap: 0.5rem; flex: 1;">
+                <a href="#" class="nav-item active" style="display: flex; align-items: center; gap: 1rem; padding: 0.8rem 1rem; color: var(--primary); background: rgba(0,255,102,0.1); border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 0.9rem; border-left: 3px solid var(--primary);"><span style="font-size: 1.2rem;">🏠</span> HOME</a>
+                <a href="#" class="nav-item" style="display: flex; align-items: center; gap: 1rem; padding: 0.8rem 1rem; color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: color 0.3s;"><span style="font-size: 1.2rem;">👥</span> SQUAD</a>
+                <a href="#" class="nav-item" style="display: flex; align-items: center; gap: 1rem; padding: 0.8rem 1rem; color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: color 0.3s;"><span style="font-size: 1.2rem;">🔄</span> TRANSFERS</a>
+                <a href="#" class="nav-item" style="display: flex; align-items: center; gap: 1rem; padding: 0.8rem 1rem; color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: color 0.3s;"><span style="font-size: 1.2rem;">🎁</span> PACKS</a>
+                <a href="#" class="nav-item" style="display: flex; align-items: center; gap: 1rem; padding: 0.8rem 1rem; color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: color 0.3s;"><span style="font-size: 1.2rem;">🛒</span> STORE</a>
+                <a href="#" class="nav-item" style="display: flex; align-items: center; gap: 1rem; padding: 0.8rem 1rem; color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: color 0.3s;"><span style="font-size: 1.2rem;">🛡️</span> CLUB</a>
+                <a href="#" class="nav-item" style="display: flex; align-items: center; gap: 1rem; padding: 0.8rem 1rem; color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: color 0.3s;"><span style="font-size: 1.2rem;">🏆</span> LEADERBOARD</a>
+                <a href="#" class="nav-item" style="display: flex; align-items: center; gap: 1rem; padding: 0.8rem 1rem; color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: color 0.3s;"><span style="font-size: 1.2rem;">⭐</span> DAILY REWARDS</a>
+                <a href="#" class="nav-item" onclick="openSettingsModal()" style="display: flex; align-items: center; gap: 1rem; padding: 0.8rem 1rem; color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: color 0.3s; margin-top: 1rem;"><span style="font-size: 1.2rem;">⚙️</span> SETTINGS</a>
+            </nav>
+            <div class="sidebar-bottom" style="margin-top: 2rem;">
+                <div class="vip-pass-card" style="background: rgba(112,0,255,0.1); border: 1px solid rgba(112,0,255,0.3); border-radius: 16px; padding: 1.2rem; text-align: center;">
+                    <h4 style="color: #ffd700; display: flex; justify-content: center; align-items: center; gap: 0.5rem; font-size: 0.9rem;"><span style="font-size: 1.2rem;">👑</span> VIP PASS</h4>
+                    <p style="font-size: 0.7rem; color: var(--text-muted); margin: 0.5rem 0 1rem 0;">GET PREMIUM BENEFITS</p>
+                    <button class="btn-primary" style="padding: 0.6rem; font-size: 0.8rem; width: 100%; background: linear-gradient(45deg, #7000ff, #b140ff); border-radius: 8px; box-shadow: 0 5px 15px rgba(112,0,255,0.4);">UPGRADE</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content" style="flex: 1; display: flex; flex-direction: column; overflow: hidden; background: #0f172a; position: relative;">
+            
+            <!-- Top Nav -->
+            <header class="top-nav" style="display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 2rem; border-bottom: 1px solid rgba(255,255,255,0.05); background: #0f172a; z-index: 10;">
+                <div class="top-links" style="display: flex; gap: 2rem; font-weight: 600; font-size: 0.9rem;">
+                    <a href="#" class="top-link active" style="color: var(--primary); border-bottom: 2px solid var(--primary); padding-bottom: 0.5rem; text-decoration: none;">HOME</a>
+                    <a href="#" class="top-link" style="color: var(--text-muted); text-decoration: none;">SQUAD</a>
+                    <a href="#" class="top-link" style="color: var(--text-muted); text-decoration: none;">TRANSFERS</a>
+                    <a href="#" class="top-link" style="color: var(--text-muted); text-decoration: none;">PACKS</a>
+                    <a href="#" class="top-link" style="color: var(--text-muted); text-decoration: none;">STORE</a>
+                    <a href="#" class="top-link" style="color: var(--text-muted); text-decoration: none;">CLUB</a>
+                    <a href="#" class="top-link" style="color: var(--text-muted); text-decoration: none;">LEADERBOARD</a>
+                </div>
+                
+                <div class="top-right" style="display: flex; gap: 1rem; align-items: center;">
+                    <div class="currency-badge coins" style="background: rgba(0,0,0,0.5); padding: 0.4rem 1rem; border-radius: 20px; display: flex; align-items: center; gap: 0.5rem; font-weight: bold; color: #ffd700; border: 1px solid rgba(255,215,0,0.2);">
+                        <span>🪙</span> <span id="coin-count">0</span>
+                    </div>
+                    <div class="currency-badge gems" style="background: rgba(0,0,0,0.5); padding: 0.4rem 1rem; border-radius: 20px; display: flex; align-items: center; gap: 0.5rem; font-weight: bold; color: #00e5ff; border: 1px solid rgba(0,229,255,0.2);">
+                        <span>💎</span> <span id="gem-count">0</span> <span style="color: var(--primary); margin-left: 0.5rem; cursor: pointer; font-size: 1.2rem;">+</span>
+                    </div>
+                    
+                    <div class="icon-btn" onclick="openDevModal()" style="cursor: pointer; font-size: 1.2rem; margin-left: 0.5rem;">✉️</div>
+                    <div class="icon-btn" onclick="openSettingsModal()" style="cursor: pointer; font-size: 1.2rem;">⚙️</div>
+                    
+                    <div class="profile-badge" onclick="openProfileModal()" style="display: flex; align-items: center; gap: 0.8rem; margin-left: 1rem; cursor: pointer;">
+                        <div class="profile-info" style="display: flex; flex-direction: column; align-items: flex-end;">
+                            <span class="name" id="display-name" style="font-weight: 700; font-size: 0.9rem; color: white;">Guest</span>
+                            <span class="level" style="font-size: 0.7rem; color: var(--primary);">LVL 1</span>
+                        </div>
+                        <div class="avatar" style="width: 35px; height: 35px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">👤</div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Scrollable Body -->
+            <div class="content-scroll" style="flex: 1; overflow-y: auto; padding: 2rem;">
+                
+                <!-- Hero Section -->
+                <section class="hero-section" style="position: relative; border-radius: 24px; overflow: hidden; padding: 4rem 3rem; display: flex; flex-direction: column; justify-content: center; min-height: 400px; background: url('hero_bg.png') center/cover no-repeat; margin-bottom: 2rem;">
+                    <!-- Gradient Overlay -->
+                    <div style="position: absolute; top: 0; left: 0; width: 60%; height: 100%; background: linear-gradient(to right, #0f172a 30%, transparent); z-index: 1;"></div>
+                    
+                    <div class="hero-content-inner" style="position: relative; z-index: 2; max-width: 500px;">
+                        <h1 style="font-size: 3.5rem; font-weight: 900; line-height: 1.1; margin-bottom: 1rem; color: white;">YOUR <span style="color: var(--primary);">ULTIMATE TEAM</span></h1>
+                        <p style="color: #cbd5e1; font-size: 1.1rem; margin-bottom: 2.5rem;">Build your dream team and dominate the world!</p>
+                        <div class="hero-actions" style="display: flex; gap: 1rem;">
+                            <button class="btn-primary" onclick="openPackModal()" style="background: linear-gradient(45deg, #7000ff, #b140ff); padding: 1rem 2rem; font-size: 1rem; border-radius: 12px; display: flex; align-items: center; gap: 0.5rem; box-shadow: 0 10px 20px rgba(112,0,255,0.3);"><span>🎁</span> BUY PACK (100K)</button>
+                            <button class="btn-primary" onclick="showGameModeModal()" style="padding: 1rem 2rem; font-size: 1rem; border-radius: 12px; display: flex; align-items: center; gap: 0.5rem; box-shadow: 0 10px 20px rgba(0,255,102,0.3);"><span>⚽</span> PLAY MATCH</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Player Cards Area -->
+                <section class="squad-section" style="margin-bottom: 2rem;">
+                    <div class="player-grid" id="player-grid" style="display: flex; justify-content: center; flex-wrap: wrap; gap: 1.5rem; position: relative; z-index: 3; margin-top: -100px;">
+                        <!-- Cards will be injected here via app.js -->
+                    </div>
+                </section>
+
+                <!-- Bottom Widgets -->
+                <section class="widgets-section" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                    
+                    <!-- Live Events -->
+                    <div class="widget" style="background: #111827; border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; padding: 1.5rem;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <h3 style="font-size: 1rem; color: white;">LIVE EVENTS</h3>
+                            <a href="#" style="color: var(--accent); font-size: 0.8rem; text-decoration: none;">VIEW ALL ></a>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.3); padding: 1rem; border-radius: 12px;">
+                            <div>
+                                <h4 style="color: white; margin-bottom: 0.3rem;">Weekend League</h4>
+                                <p style="color: var(--text-muted); font-size: 0.8rem;">Ends in: 2d 14h</p>
+                            </div>
+                            <span style="font-size: 2.5rem;">🏆</span>
+                        </div>
+                    </div>
+
+                    <!-- Daily Reward -->
+                    <div class="widget" style="background: #111827; border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; width: 100%;">
+                            <h3 style="font-size: 1rem; color: white; text-align: left;">DAILY REWARD</h3>
+                        </div>
+                        <div style="font-size: 3rem; margin-bottom: 0.5rem;">🎁</div>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">Next reward in: 14:25:10</p>
+                        <button class="btn-primary" style="background: linear-gradient(45deg, #7000ff, #b140ff); padding: 0.6rem 2rem; border-radius: 20px; font-size: 0.9rem; box-shadow: 0 5px 15px rgba(112,0,255,0.3);">CLAIM REWARD</button>
+                    </div>
+
+                    <!-- Leaderboard -->
+                    <div class="widget" style="background: #111827; border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; padding: 1.5rem;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <h3 style="font-size: 1rem; color: white;">LEADERBOARD</h3>
+                            <a href="#" style="color: var(--accent); font-size: 0.8rem; text-decoration: none;">VIEW ALL ></a>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 0.8rem; font-size: 0.9rem;">
+                            <div style="display: flex; justify-content: space-between;"><span style="color: white;"><span style="width: 25px; display: inline-block; color: var(--text-muted);">1</span> 🥇 TheKing7</span> <span style="color: var(--text-muted);">2,560 PTS</span></div>
+                            <div style="display: flex; justify-content: space-between;"><span style="color: white;"><span style="width: 25px; display: inline-block; color: var(--text-muted);">2</span> 🥈 FootballGOAT</span> <span style="color: var(--text-muted);">2,130 PTS</span></div>
+                            <div style="display: flex; justify-content: space-between;"><span style="color: white;"><span style="width: 25px; display: inline-block; color: var(--text-muted);">3</span> 🥉 AntiLegend</span> <span style="color: var(--text-muted);">1,870 PTS</span></div>
+                            <div style="display: flex; justify-content: space-between;"><span style="color: white;"><span style="width: 25px; display: inline-block; color: var(--text-muted);">4</span> &nbsp;&nbsp;&nbsp;CR7Forever</span> <span style="color: var(--text-muted);">1,620 PTS</span></div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+        
+        <!-- Mobile Bottom Nav -->
+        <nav class="mobile-bottom-nav">
+            <a href="#" class="nav-item active"><span class="icon">🏠</span><span class="label">HOME</span></a>
+            <a href="#" class="nav-item"><span class="icon">👥</span><span class="label">SQUAD</span></a>
+            <a href="#" class="nav-item" onclick="openPackModal()"><span class="icon">🎁</span><span class="label">PACKS</span></a>
+            <a href="#" class="nav-item"><span class="icon">🛒</span><span class="label">STORE</span></a>
+            <a href="#" class="nav-item"><span class="icon">🛡️</span><span class="label">CLUB</span></a>
+        </nav>
+
+    </section>
+
+    <!-- PACK MODAL -->
+    <div id="pack-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h2 style="font-size:2rem; margin-bottom:1rem;">Opening Pack...</h2>
+            <div id="pack-result" style="margin: 1rem 0; min-height: 120px;"></div>
+            <button class="btn-primary" style="margin-top:1rem;" onclick="closePackModal()">Close</button>
+        </div>
+    </div>
+    <!-- End of PACK MODAL -->
+
+    <!-- GAME MODE MODAL -->
+    <div id="game-mode-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h2 style="font-size: 2rem; margin-bottom: 1rem;">Select Game Mode</h2>
+            <div style="display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem;">
+                <button class="btn-primary" onclick="startMiniGame('bot')">1 Player (vs Bot)</button>
+                <button class="btn-primary" style="background: linear-gradient(45deg, var(--accent), #b140ff);" onclick="startMiniGame('pvp')">2 Players (Local)</button>
+                <button class="btn-primary" style="background: transparent; border: 1px solid var(--glass-border); color: white; box-shadow: none;" onclick="closeGameModeModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PLAYER DETAILS MODAL -->
+    <div id="player-modal" class="modal-overlay" onclick="closePlayerModal(event)">
+        <div class="modal-content player-modal-content" onclick="event.stopPropagation()">
+            <h2 id="modal-player-name" style="margin-bottom: 1rem;">Player Name</h2>
+            <div style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem;">
+                <div class="stat-box"><span>PAC</span><br><strong id="stat-pac">90</strong></div>
+                <div class="stat-box"><span>SHO</span><br><strong id="stat-sho">90</strong></div>
+                <div class="stat-box"><span>PAS</span><br><strong id="stat-pas">90</strong></div>
+                <div class="stat-box"><span>DRI</span><br><strong id="stat-dri">90</strong></div>
+                <div class="stat-box"><span>DEF</span><br><strong id="stat-def">90</strong></div>
+                <div class="stat-box"><span>PHY</span><br><strong id="stat-phy">90</strong></div>
+            </div>
+            <button class="btn-primary" style="margin-top: 2rem; padding: 0.8rem 2rem;" onclick="closePlayerModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- PROFILE MODAL -->
+    <div id="profile-modal" class="modal-overlay" onclick="closeProfileModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <h2 style="font-size: 2rem; margin-bottom: 1rem;">Profile</h2>
+            <div style="margin-top: 1.5rem; text-align: left; font-size: 1.2rem; line-height: 2;">
+                <p style="border-bottom: 1px solid var(--glass-border); padding-bottom: 0.5rem;"><strong>Name:</strong> <span id="profile-name" style="float: right; color: var(--primary);"></span></p>
+                <p style="border-bottom: 1px solid var(--glass-border); padding: 0.5rem 0;"><strong>Coins:</strong> <span id="profile-coins" style="float: right; color: var(--secondary);"></span></p>
+                <p style="border-bottom: 1px solid var(--glass-border); padding: 0.5rem 0;"><strong>Gems:</strong> <span id="profile-gems" style="float: right; color: #00e5ff;"></span></p>
+                <p style="padding-top: 0.5rem;"><strong>Squad Size:</strong> <span id="profile-squad-size" style="float: right; color: white;"></span></p>
+            </div>
+            <button class="btn-primary" style="margin-top: 2rem; width: 100%;" onclick="closeProfileModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- SETTINGS MODAL -->
+    <div id="settings-modal" class="modal-overlay" onclick="closeSettingsModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <h2 style="font-size: 2rem; margin-bottom: 1rem;">Settings</h2>
+            <div style="margin-top: 1.5rem; text-align: left; font-size: 1.2rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 1rem;">
+                    <span>Sound</span>
+                    <button class="btn-primary" style="padding: 0.4rem 1rem; font-size: 0.9rem;" id="toggle-sound-btn" onclick="toggleSound()">On</button>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 1rem;">
+                    <span>Music</span>
+                    <button class="btn-primary" style="padding: 0.4rem 1rem; font-size: 0.9rem;" id="toggle-music-btn" onclick="toggleMusic()">On</button>
+                </div>
+            </div>
+            <button class="btn-primary" style="margin-top: 2rem; width: 100%; background: linear-gradient(45deg, var(--secondary), #b8860b);" onclick="closeSettingsModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- DEVELOPER MODAL -->
+    <div id="dev-modal" class="modal-overlay" onclick="closeDevModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <h2 style="font-size: 2rem; margin-bottom: 1rem; color: var(--accent);">Developer</h2>
+            <div style="margin-top: 1.5rem; font-size: 1.5rem; color: white; background: rgba(0,0,0,0.3); padding: 2rem; border-radius: 15px; border: 1px solid var(--glass-border);">
+                <p style="margin-bottom: 1rem;"><strong>Name:</strong> <span style="color: var(--primary);">Nematov Dostonbek</span></p>
+                <p><strong>Age:</strong> <span style="color: var(--secondary);">13 age</span></p>
+            </div>
+            <button class="btn-primary" style="margin-top: 2rem; width: 100%; background: linear-gradient(45deg, var(--accent), #ff007f);" onclick="closeDevModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- MINI GAME SCREEN -->
+    <section id="mini-game-screen" class="screen">
+        <div class="top-bar" style="background: transparent; border: none; z-index: 10;">
+            <button class="btn-primary" style="padding: 0.5rem 1rem; font-size: 0.9rem;" onclick="exitMiniGame()">Quit Match</button>
+            <div style="font-size: 1.5rem; font-weight: 900;" id="game-score">0 - 0</div>
+        </div>
+        <canvas id="game-canvas"></canvas>
+        
+        <div id="rotate-device-overlay">
+            <span style="font-size: 4rem; margin-bottom: 1rem;">🔄</span>
+            <h2>Telefonni yotiq (gorizontal) qiling!</h2>
+            <p style="color: var(--text-muted); margin-top: 1rem;">O'yin qulay bo'lishi uchun faqat gorizontal holatda ishlaydi.</p>
+            <button class="btn-primary" style="margin-top: 2rem; padding: 0.5rem 1.5rem; font-size: 1rem;" onclick="exitMiniGame()">Orqaga</button>
+        </div>
+
+        <div id="joystick-container-left" class="joystick-container">
+            <div id="joystick-base-left" class="joystick-base">
+                <div id="joystick-stick-left" class="joystick-stick"></div>
+            </div>
+        </div>
+        <div id="joystick-container-right" class="joystick-container" style="display: none;">
+            <div id="joystick-base-right" class="joystick-base" style="border-color: rgba(255,50,50,0.4);">
+                <div id="joystick-stick-right" class="joystick-stick" style="background: #ff3232; box-shadow: 0 0 15px #ff3232;"></div>
+            </div>
+        </div>
+    </section>
+
+    <audio id="bg-music" src="baby_doll.mp3" loop></audio>
+    <script src="cards.js"></script>
+    <script src="app.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
